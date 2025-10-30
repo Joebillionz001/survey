@@ -1,0 +1,488 @@
+/* General Body Styles */
+body {
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: #f4f7f6;
+    color: #333;
+    margin: 0;
+    line-height: 1.6;
+}
+
+main {
+    /* Remove default margin from container for full-width sections */
+    margin-top: -2rem;
+}
+
+/* Shared Container */
+.container {
+    max-width: 960px;
+    margin: 2rem auto;
+    padding: 0 1.5rem;
+}
+
+.section-title {
+    text-align: center;
+    font-size: 2em;
+    margin-bottom: 2rem;
+    color: #333;
+}
+
+/* Header Styles */
+.main-header {
+    background-color: #fff;
+    padding: 0 1.5rem;
+    border-bottom: 1px solid #e0e0e0;
+    position: sticky;
+    margin-bottom: 0;
+    top: 0;
+    z-index: 1000;
+}
+
+.nav-container {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    max-width: 1200px;
+    margin: 0 auto;
+    height: 70px;
+}
+
+.nav-logo {
+    font-size: 1.5em;
+    font-weight: bold;
+    color: #333;
+    text-decoration: none;
+}
+
+.main-nav a {
+    margin: 0 15px;
+    text-decoration: none;
+    color: #555;
+    font-weight: 500;
+}
+
+.main-nav a:hover {
+    color: #007bff;
+}
+
+.nav-actions .btn {
+    text-decoration: none;
+    padding: 8px 16px;
+    border-radius: 5px;
+    margin-left: 10px;
+}
+
+.nav-actions .btn-primary {
+    background-color: #007bff;
+    color: white;
+}
+
+.nav-actions .btn-secondary {
+    background-color: #f0f0f0;
+    color: #333;
+}
+
+.nav-actions .btn-large {
+    font-size: 1.1em;
+    padding: 12px 24px;
+}
+
+/* Footer Styles */
+.site-footer {
+    text-align: center;
+    margin-top: 4rem;
+    padding: 2rem 1rem;
+    font-size: 0.9em;
+    color: #777;
+    border-top: 1px solid #e0e0e0;
+}
+
+/* Code X Logo Styling */
+.codex-logo {
+    font-weight: bold;
+    font-family: "Courier New", Courier, monospace;
+}
+
+.codex-logo .codex-x {
+    color: #FFD700;
+    /* Gold */
+    text-shadow: 1px 1px 2px rgba(0, 0, 0, 0.2);
+}
+
+/* Add a glowing blue gradient for the 'C' if you wish */
+/* For simplicity, we'll keep it standard for now */
+
+/* Form Styles */
+.auth-form-container {
+    max-width: 400px;
+    margin: 4rem auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.auth-form-container h2 {
+    color: #333;
+    margin-bottom: 1.5rem;
+}
+
+.auth-form .form-group {
+    margin-bottom: 1rem;
+    text-align: left;
+}
+
+.auth-form label {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #555;
+    font-weight: 500;
+}
+
+.auth-form input[type="email"],
+.auth-form input[type="password"],
+.auth-form input[type="text"] {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #ddd;
+    border-radius: 4px;
+    box-sizing: border-box;
+    /* Include padding in width */
+}
+
+.auth-form .btn-primary {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    margin-top: 1.5rem;
+}
+
+.auth-form .form-footer-text {
+    margin-top: 1.5rem;
+    font-size: 0.9em;
+    color: #777;
+}
+
+.auth-form .form-footer-text a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+.auth-form .form-footer-text a:hover {
+    text-decoration: underline;
+}
+
+.auth-form .form-helper-text {
+    text-align: right;
+    font-size: 0.9em;
+    margin-top: 0.5rem;
+}
+
+.auth-form .form-helper-text a {
+    color: #007bff;
+    text-decoration: none;
+}
+
+/* Error Message Styling */
+.error-message {
+    color: #d93025;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1.5rem;
+    display: none;
+    /* Hidden by default */
+}
+
+/* Hero Section */
+.hero {
+    background-color: #e9f5ff;
+    color: #333;
+    text-align: center;
+    padding: 80px 20px;
+}
+
+.hero-title {
+    font-size: 2.8em;
+    margin-bottom: 0.5rem;
+}
+
+.hero-subtitle {
+    font-size: 1.2em;
+    max-width: 600px;
+    margin: 0 auto 2rem auto;
+    color: #555;
+}
+
+/* Features Section */
+.features {
+    padding: 60px 20px;
+}
+
+.feature-items {
+    display: flex;
+    justify-content: space-around;
+    gap: 2rem;
+    text-align: center;
+}
+
+.feature-item {
+    flex: 1;
+    max-width: 300px;
+}
+
+.feature-item i {
+    font-size: 3em;
+    color: #007bff;
+    margin-bottom: 1rem;
+}
+
+.feature-item h3 {
+    font-size: 1.5em;
+    margin-bottom: 0.5rem;
+}
+
+/* Profile Page Styles */
+.profile-container {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 2rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.profile-avatar-large {
+    width: 120px;
+    height: 120px;
+    border-radius: 50%;
+    margin-bottom: 1rem;
+    border: 3px solid #fff;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.1);
+}
+
+.profile-details h2 {
+    margin-top: 0;
+}
+
+.profile-details hr {
+    border: 0;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 2rem 0;
+}
+
+.profile-form-actions {
+    display: flex;
+    gap: 1rem;
+    margin-top: 2rem;
+}
+
+.profile-form-actions .btn {
+    width: auto;
+    flex-grow: 1;
+}
+
+.form-divider {
+    border: 0;
+    height: 1px;
+    background-color: #e0e0e0;
+    margin: 3rem 0;
+}
+
+.profile-avatar-edit {
+    margin-bottom: 1.5rem;
+}
+
+.profile-avatar-edit .btn {
+    margin-top: 1rem;
+    width: auto;
+}
+
+.danger-zone {
+    margin-top: 2rem;
+    padding: 1.5rem;
+    border: 1px solid #f5c6cb;
+    border-radius: 8px;
+    background-color: #f8d7da;
+    text-align: left;
+}
+
+.danger-zone h3 {
+    color: #721c24;
+    margin-top: 0;
+}
+
+.btn-danger {
+    background-color: #dc3545;
+    color: white;
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1em;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin-top: 1rem;
+}
+
+}
+
+/* My Surveys Page Styles */
+.my-surveys-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.my-survey-item {
+    background-color: #fff;
+    border-radius: 8px;
+    padding: 1.5rem;
+    margin-bottom: 1rem;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    box-shadow: 0 2px 5px rgba(0, 0, 0, 0.05);
+}
+
+.my-survey-item .survey-title {
+    font-size: 1.2em;
+    font-weight: 600;
+    margin: 0 0 0.5rem 0;
+}
+
+.my-survey-item .survey-status {
+    font-size: 0.8em;
+    padding: 0.2em 0.6em;
+    border-radius: 10px;
+    color: white;
+    margin-right: 1rem;
+}
+
+.survey-actions {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.btn-icon {
+    background: #f0f0f0;
+    border: none;
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    cursor: pointer;
+    font-size: 1em;
+}
+
+.btn-icon-danger {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* Thank You Page Styles */
+.thank-you-container {
+    max-width: 600px;
+    margin: 4rem auto;
+    padding: 3rem;
+    background-color: #fff;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+    text-align: center;
+}
+
+.thank-you-icon {
+    font-size: 4em;
+    color: #28a745;
+    /* Green */
+    margin-bottom: 1.5rem;
+}
+
+.thank-you-container h1 {
+    margin-bottom: 1rem;
+}
+
+.thank-you-container p {
+    font-size: 1.1em;
+    color: #555;
+    margin-bottom: 2rem;
+}
+
+.thank-you-actions {
+    display: flex;
+    justify-content: center;
+    gap: 1rem;
+}
+
+.review-container {
+    margin-top: 2rem;
+    padding-top: 2rem;
+    border-top: 1px solid #e0e0e0;
+    text-align: left;
+}
+
+.review-container h2 {
+    text-align: center;
+}
+
+.review-list {
+    list-style: none;
+    padding: 0;
+}
+
+.review-list li {
+    margin-bottom: 1rem;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.review-list li strong {
+    display: block;
+    margin-bottom: 0.5rem;
+}
+
+@media print {
+    body * {
+        visibility: hidden;
+    }
+
+    .review-container,
+    .review-container * {
+        visibility: visible;
+    }
+
+    .review-container {
+        position: absolute;
+        left: 0;
+        top: 0;
+        width: 100%;
+    }
+}
+}
+
+/* Builder: Logo Upload */
+.logo-upload-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+#logo-preview {
+    max-height: 50px;
+    max-width: 150px;
+    border: 1px solid #ddd;
+    object-fit: contain;
+}
+
+.logo-upload-container .btn {
+    width: auto;
+}
+
+#bg-image-preview {
+    max-height: 50px;
+    max-width: 150px;
+    border: 1px solid #ddd;
+    object-fit: cover;
+}
+}

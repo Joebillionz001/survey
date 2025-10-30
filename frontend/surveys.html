@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Available Surveys - Survey Africa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/analytics.css"> <!-- Re-using spinner styles -->
+</head>
+
+<body>
+    <header id="main-header" class="main-header"></header>
+
+    <main class="container">
+        <div class="header" style="text-align: center; margin-bottom: 2rem;">
+            <h1>Available Surveys</h1>
+            <p>Browse public surveys and earn rewards for your opinions.</p>
+        </div>
+
+        <div class="section">
+            <ul class="list" id="available-surveys-list">
+                <!-- Spinner will be shown here initially -->
+                <div class="spinner-container">
+                    <div class="spinner"></div>
+                </div>
+            </ul>
+        </div>
+    </main>
+
+    <footer id="main-footer" class="site-footer"></footer>
+
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/surveys.js"></script>
+</body>
+
+</html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Builder - Survey Africa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dark-mode bg-image">
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="logo-mark">SA</span>
+                <span>Survey Africa</span>
+            </div>
+            <a href="profile.html" id="userInfo" class="user-info-link">
+                <img id="userAvatar" src="" alt="User's avatar">
+                <p id="userName">Loading...</p>
+                <p id="userStats">Earnings: $0 | Surveys: 0</p>
+            </a>
+            <nav>
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="my-surveys.html"><i class="fas fa-list"></i> My Surveys</a>
+                <a href="enhanced-survey-builder.html" class="active-link"><i class="fas fa-plus"></i> Create Survey</a>
+                <a href="analytics-dashboard.html"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="offerwall.html"><i class="fas fa-coins"></i> Earn Money</a>
+                <a href="tasks.html"><i class="fas fa-tasks"></i> All Tasks</a>
+                <a href="billing.html"><i class="fas fa-wallet"></i> Earnings</a>
+                <a href="withdrawal-enhanced.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <div class="header">
+                <h1 id="builder-title">Create New Survey</h1>
+            </div>
+
+            <div class="section">
+                <form id="survey-builder-form" class="auth-form" style="max-width: none; text-align: left;">
+                    <div class="form-group">
+                        <label for="survey-title">Survey Title</label>
+                        <input type="text" id="survey-title" name="surveyTitle"
+                            placeholder="e.g., Customer Feedback Survey" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-status">Status</label>
+                        <select id="survey-status" name="surveyStatus">
+                            <option value="Draft">Draft</option>
+                            <option value="Active">Active</option>
+                            <option value="Scheduled">Scheduled</option>
+                            <option value="Closed">Closed</option>
+                        </select>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-visibility">Visibility</label>
+                        <select id="survey-visibility" name="surveyVisibility">
+                            <option value="public">Public</option>
+                            <option value="unlisted">Unlisted</option>
+                            <option value="private">Private</option>
+                            <option value="invite-only">Invite-Only</option>
+                        </select>
+                    </div>
+                    <div id="invite-only-options" class="form-group" style="display: none;">
+                        <label>Invitation Link</label>
+                        <input type="text" id="invite-link" readonly>
+                        <small>Share this link with respondents. Each link should ideally have a unique token.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-activation-date">Activation Date (Optional)</label>
+                        <input type="datetime-local" id="survey-activation-date" name="surveyActivationDate">
+                        <small>Sets the survey to "Scheduled". It will go "Active" on this date.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-closing-date">Closing Date (Optional)</label>
+                        <input type="datetime-local" id="survey-closing-date" name="surveyClosingDate">
+                        <small>The survey will automatically close on this date.</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-welcome-message">Welcome Message</label>
+                        <textarea id="survey-welcome-message" name="surveyWelcomeMessage" rows="3"
+                            placeholder="Enter a welcome message for your users. This will be shown on the welcome screen before the survey starts."></textarea>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-time-limit">Time Limit (in minutes)</label>
+                        <input type="number" id="survey-time-limit" name="surveyTimeLimit" min="0"
+                            placeholder="e.g., 10. Leave blank for no limit.">
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-max-responses">Maximum Responses</label>
+                        <input type="number" id="survey-max-responses" name="surveyMaxResponses" min="0"
+                            placeholder="e.g., 1000. Leave blank for no limit.">
+                    </div>
+                    <div class="form-group-inline">
+                        <input type="checkbox" id="one-response-per-user" name="oneResponsePerUser">
+                        <label for="one-response-per-user">Limit to one response per user</label>
+                        <small>(Requires user to be logged in)</small>
+                    </div>
+                    <div class="form-group-inline">
+                        <input type="checkbox" id="allow-resume" name="allowResume">
+                        <label for="allow-resume">Allow respondents to save and resume later</label>
+                    </div>
+                    <div class="form-group">
+                        <label for="survey-theme-color">Theme Color</label>
+                        <input type="color" id="survey-theme-color" name="surveyThemeColor" value="#007bff">
+                    </div>
+                    <div class="form-group">
+                        <label>Survey Logo</label>
+                        <div class="logo-upload-container">
+                            <img id="logo-preview" src="https://via.placeholder.com/150x50?text=No+Logo"
+                                alt="Logo Preview">
+                            <input type="file" id="logo-upload" accept="image/*" hidden>
+                            <label for="logo-upload" class="btn btn-secondary">Upload Logo</label>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label>Background Image</label>
+                        <div class="logo-upload-container">
+                            <img id="bg-image-preview" src="https://via.placeholder.com/150x50?text=No+Image"
+                                alt="Background Preview">
+                            <input type="file" id="bg-image-upload" accept="image/*" hidden>
+                            <label for="bg-image-upload" class="btn btn-secondary">Upload Image</label>
+                        </div>
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <h2>Questions</h2>
+                    <div id="questions-container">
+                        <!-- Question forms will be dynamically added here -->
+                    </div>
+                    <button type="button" id="add-question-btn" class="btn btn-secondary" style="margin-top: 1rem;">+
+                        Add Question</button>
+
+                    <hr class="form-divider">
+
+                    <h2>Custom "Thank You" Messages (Outcomes)</h2>
+                    <div id="outcomes-container">
+                        <!-- Outcome forms will be dynamically added here -->
+                    </div>
+                    <button type="button" id="add-outcome-btn" class="btn btn-secondary" style="margin-top: 1rem;">+ Add
+                        Outcome</button>
+
+                    <hr class="form-divider">
+
+                    <div class="form-group">
+                        <label for="survey-redirect-url">Redirect URL on Completion (Optional)</label>
+                        <input type="url" id="survey-redirect-url" name="surveyRedirectUrl"
+                            placeholder="https://example.com/thank-you">
+                    </div>
+
+                    <hr class="form-divider">
+
+                    <div class="form-group">
+                        <label for="survey-password">Password-Protect Survey (Optional)</label>
+                        <input type="password" id="survey-password" name="surveyPassword"
+                            placeholder="Enter a password to restrict access">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary">Save Survey</button>
+                </form>
+            </div>
+        </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/survey-builder.js"></script>
+</body>
+
+</html>

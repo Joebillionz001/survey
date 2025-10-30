@@ -1,0 +1,68 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Take Survey - Survey Africa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/survey-form.css">
+</head>
+
+<body>
+    <header class="survey-header">
+        <img id="survey-logo" class="survey-logo" src="" alt="Survey Logo" style="display: none;">
+        <h1 id="survey-title-main">Loading Survey...</h1>
+        <div id="survey-timer" class="survey-timer"></div>
+    </header>
+
+    <main class="container">
+        <div id="survey-welcome-view" class="survey-container survey-welcome-view">
+            <h2 id="welcome-survey-title">Loading Survey...</h2>
+            <p id="welcome-survey-message">Welcome! This survey will help us improve our services. Please answer the
+                questions to the best of your ability.</p>
+            <p>Your progress will be saved automatically.</p>
+            <button id="begin-survey-btn" class="btn btn-primary btn-large">Start Survey</button>
+        </div>
+
+        <div id="survey-wrapper" class="survey-layout" style="display: none;">
+            <aside class="survey-sidebar">
+                <h3>Questions</h3>
+                <ul id="question-nav-list" class="question-nav-list">
+                    <!-- Questions will be populated by JS -->
+                </ul>
+            </aside>
+            <div class="survey-main-content">
+                <div class="survey-container">
+                    <div class="progress-bar-container">
+                        <div class="progress-bar" id="progress-bar"></div>
+                    </div>
+                    <div id="question-container">
+                        <h2 id="question-text"></h2>
+                        <div id="answer-options"></div>
+                    </div>
+                    <div class="survey-navigation">
+                        <button id="save-exit-btn" class="btn btn-secondary" style="display: none;">Save & Exit</button>
+                        <button id="clear-answer-btn" class="btn btn-danger-outline">Clear Answer</button>
+                        <button id="prev-btn" class="btn btn-secondary">Previous</button>
+                        <button id="next-btn" class="btn btn-primary">Next</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <div id="survey-summary-view" class="survey-container" style="display: none;">
+            <h2>Review Your Answers</h2>
+            <ul id="summary-list" class="summary-list"></ul>
+            <div class="survey-navigation">
+                <button id="edit-answers-btn" class="btn btn-secondary">Edit Answers</button>
+                <button id="confirm-submit-btn" class="btn btn-primary">Confirm & Submit</button>
+            </div>
+        </div>
+    </main>
+
+    <script src="js/take-survey.js"></script>
+</body>
+
+</html>

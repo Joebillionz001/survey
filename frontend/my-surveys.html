@@ -1,0 +1,65 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Surveys - Survey Africa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+</head>
+
+<body class="dark-mode bg-image">
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="logo-mark">SA</span>
+                <span>Survey Africa</span>
+            </div>
+            <a href="profile.html" id="userInfo" class="user-info-link">
+                <img id="userAvatar" src="" alt="User's avatar">
+                <p id="userName">Loading...</p>
+                <p id="userStats">Earnings: $0 | Surveys: 0</p>
+            </a>
+            <nav>
+                <a href="dashboard.html"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="my-surveys.html" class="active-link"><i class="fas fa-list"></i> My Surveys</a>
+                <a href="enhanced-survey-builder.html"><i class="fas fa-plus"></i> Create Survey</a>
+                <a href="analytics-dashboard.html"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="offerwall.html"><i class="fas fa-coins"></i> Earn Money</a>
+                <a href="tasks.html"><i class="fas fa-tasks"></i> All Tasks</a>
+                <a href="billing.html"><i class="fas fa-wallet"></i> Earnings</a>
+                <a href="withdrawal-enhanced.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <div class="header">
+                <h1>My Surveys</h1>
+            </div>
+
+            <div class="section">
+                <ul id="my-surveys-list" class="my-surveys-list">
+                    <!-- User's surveys will be populated here -->
+                </ul>
+            </div>
+        </main>
+    </div>
+    <script src="js/api.js"></script>
+    <script src="js/my-surveys.js"></script>
+</body>
+
+</html>

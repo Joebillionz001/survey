@@ -1,0 +1,10 @@
+
+# Dependencies
+backend/node_modules/
+
+# Environment Variables (contains secrets!)
+backend/.env
+
+# User-uploaded files
+backend/uploads/
+

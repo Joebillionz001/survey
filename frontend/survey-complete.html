@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Complete - Survey Africa</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/5.15.4/css/all.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="main-header" class="main-header"></header>
+
+    <main class="container">
+        <div class="thank-you-container">
+            <i class="fas fa-check-circle thank-you-icon"></i>
+            <h1>Thank You!</h1>
+            <p id="thank-you-message">Your response has been recorded successfully.</p>
+            <div class="thank-you-actions">
+                <a href="dashboard.html" class="btn btn-primary">Back to Dashboard</a>
+                <button id="download-pdf-btn" class="btn btn-secondary" style="display: none;">Download
+                    PDF</button>
+                <button id="review-answers-btn" class="btn btn-secondary" style="display: none;">Review & Print
+                    Answers</button>
+            </div>
+            <div id="review-container" class="review-container" style="display: none;"></div>
+        </div>
+    </main>
+
+    <footer id="main-footer" class="site-footer"></footer>
+    <script src="js/main.js"></script>
+    <script src="js/survey-complete.js"></script>
+</body>
+
+</html>

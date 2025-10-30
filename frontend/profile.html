@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile - Survey Africa</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+
+<body>
+    <header id="main-header" class="main-header"></header>
+
+    <main class="container">
+        <div class="profile-container">
+            <!-- Profile View -->
+            <div id="profile-view">
+                <h1>My Profile</h1>
+                <div class="profile-details">
+                    <img id="profile-avatar" src="" alt="User Avatar" class="profile-avatar-large">
+                    <h2 id="profile-name">Loading...</h2>
+                    <p id="profile-email">Loading...</p>
+                    <hr>
+                    <h3>My Stats</h3>
+                    <p><strong>Surveys Taken:</strong> <span id="profile-surveys-taken">0</span></p>
+                    <p><strong>Total Earnings:</strong> <span id="profile-total-earnings">₦0.00</span></p>
+                    <p><strong>Current Ranking:</strong> <span id="profile-ranking">New Member</span></p>
+                </div>
+                <button id="edit-profile-btn" class="btn btn-secondary" style="margin-top: 1.5rem;">Edit
+                    Profile</button>
+            </div>
+
+            <!-- Profile Edit View (hidden by default) -->
+            <div id="profile-edit-view" style="display: none;">
+                <h1>Edit Profile</h1>
+                <div class="profile-avatar-edit">
+                    <img id="edit-profile-avatar" src="" alt="User Avatar" class="profile-avatar-large">
+                    <input type="file" id="avatar-upload" accept="image/*" hidden>
+                    <label for="avatar-upload" class="btn btn-secondary">Change Picture</label>
+                </div>
+
+                <form id="edit-profile-form" class="auth-form" style="text-align: left;">
+                    <div class="form-group">
+                        <label for="edit-fullName">Full Name</label>
+                        <input type="text" id="edit-fullName" name="fullName" required>
+                    </div>
+                    <div class="profile-form-actions">
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                        <button type="button" id="cancel-edit-btn" class="btn btn-secondary">Cancel</button>
+                    </div>
+                </form>
+
+                <hr class="form-divider">
+
+                <h3>Change Password</h3>
+                <div id="password-error-message" class="error-message"></div>
+                <form id="change-password-form" class="auth-form" style="text-align: left;">
+                    <div class="form-group">
+                        <label for="current-password">Current Password</label>
+                        <input type="password" id="current-password" name="currentPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="new-password">New Password</label>
+                        <input type="password" id="new-password" name="newPassword" required>
+                    </div>
+                    <div class="form-group">
+                        <label for="confirm-new-password">Confirm New Password</label>
+                        <input type="password" id="confirm-new-password" name="confirmNewPassword" required>
+                    </div>
+                    <button type="submit" class="btn btn-primary">Change Password</button>
+                </form>
+
+                <hr class="form-divider">
+
+                <div class="danger-zone">
+                    <h3>Danger Zone</h3>
+                    <p>Deleting your account is permanent and cannot be undone. All your data, including earnings and
+                        survey history, will be lost.</p>
+                    <button id="delete-account-btn" class="btn btn-danger">Delete My Account</button>
+                </div>
+            </div>
+        </div>
+    </main>
+
+    <footer id="main-footer" class="site-footer"></footer>
+    <script src="js/main.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/profile.js"></script>
+</body>
+
+</html>

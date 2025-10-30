@@ -1,0 +1,317 @@
+.survey-header {
+    background-color: var(--theme-primary-color, #007bff);
+    color: white;
+    padding: 1rem;
+    text-align: center;
+    box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+}
+
+.survey-timer {
+    position: absolute;
+    top: 50%;
+    right: 1.5rem;
+    transform: translateY(-50%);
+    background-color: rgba(255, 255, 255, 0.2);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 5px;
+    font-weight: bold;
+    font-size: 1.1em;
+    display: none;
+    /* Hidden by default */
+}
+
+.survey-layout {
+    display: flex;
+    gap: 2rem;
+    align-items: flex-start;
+}
+
+.survey-sidebar {
+    flex: 0 0 250px;
+    background-color: #fff;
+    padding: 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.05);
+}
+
+.survey-main-content {
+    flex: 1;
+}
+
+.survey-container {
+    background-color: #fff;
+    padding: 2rem;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.progress-bar-container {
+    width: 100%;
+    background-color: #e0e0e0;
+    border-radius: 5px;
+    margin-bottom: 2rem;
+    overflow: hidden;
+}
+
+.progress-bar {
+    width: 0%;
+    height: 10px;
+    background-color: var(--theme-primary-color, #007bff);
+    border-radius: 5px;
+    transition: width 0.3s ease-in-out;
+}
+
+#question-container {
+    margin-bottom: 2rem;
+    min-height: 150px;
+}
+
+#answer-options .option {
+    display: block;
+    background-color: #f8f9fa;
+    border: 1px solid #dee2e6;
+    padding: 1rem;
+    margin-bottom: 0.5rem;
+    border-radius: 5px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+#answer-options .option:hover {
+    background-color: #e9ecef;
+}
+
+#answer-options .option.selected {
+    background-color: var(--theme-primary-light-color, #cce5ff);
+    border-color: var(--theme-primary-color, #007bff);
+}
+
+.other-option-container {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.other-input {
+    flex-grow: 1;
+    padding: 8px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    background-color: #fff;
+    color: #333;
+}
+
+.checkbox-option::before {
+    font-family: "Font Awesome 5 Free";
+    content: "\f0c8";
+    /* fa-square */
+    font-weight: 400;
+    display: inline-block;
+    width: 1.5em;
+    color: #adb5bd;
+}
+
+.checkbox-option.selected::before {
+    font-family: "Font Awesome 5 Free";
+    content: "\f14a";
+    /* fa-check-square */
+    font-weight: 900;
+    color: var(--theme-primary-color, #007bff);
+}
+
+.text-answer {
+    width: 100%;
+    min-height: 120px;
+    padding: 1rem;
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    font-family: inherit;
+    font-size: 1em;
+    box-sizing: border-box;
+    resize: vertical;
+}
+
+.rating-container {
+    display: flex;
+    gap: 0.5rem;
+    font-size: 2em;
+}
+
+.rating-star {
+    color: #e0e0e0;
+    cursor: pointer;
+    transition: color 0.2s;
+}
+
+.rating-star.selected,
+.rating-star.hover {
+    color: #FFD700;
+    /* Gold */
+}
+
+
+.scale-container {
+    padding: 1rem 0;
+}
+
+.scale-slider {
+    width: 100%;
+    cursor: pointer;
+}
+
+.scale-labels {
+    display: flex;
+    justify-content: space-between;
+    font-size: 0.9em;
+    color: #777;
+    margin-top: 0.5rem;
+}
+
+.scale-value {
+    font-weight: bold;
+    font-size: 1.2em;
+    color: var(--theme-primary-color, #007bff);
+    min-width: 20px;
+    text-align: center;
+}
+
+.nps-container {
+    display: flex;
+    justify-content: space-between;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+    padding: 1rem 0;
+}
+
+.nps-item {
+    border: 1px solid #dee2e6;
+    border-radius: 5px;
+    width: 40px;
+    height: 40px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    transition: all 0.2s;
+}
+
+.nps-item:hover {
+    background-color: #e9ecef;
+}
+
+.nps-item.selected {
+    background-color: var(--theme-primary-color, #007bff);
+    color: white;
+    border-color: var(--theme-primary-color, #007bff);
+}
+
+.survey-navigation {
+    display: flex;
+    justify-content: flex-end;
+    align-items: center;
+    border-top: 1px solid #e0e0e0;
+    padding-top: 1.5rem;
+    margin-top: 1.5rem;
+    gap: 0.5rem;
+}
+
+.survey-navigation button:first-child {
+    margin-right: auto;
+    /* Pushes the clear button to the left */
+}
+
+.btn-danger-outline {
+    background-color: transparent;
+    border: 1px solid #dc3545;
+    color: #dc3545;
+    cursor: pointer;
+}
+
+/* Question Navigation Sidebar */
+.question-nav-list {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.question-nav-item {
+    padding: 0.75rem;
+    border-bottom: 1px solid #f0f0f0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-size: 0.9em;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.question-nav-item:hover {
+    background-color: #f8f9fa;
+}
+
+.question-nav-item.active {
+    background-color: #e9f5ff;
+    font-weight: bold;
+}
+
+.question-nav-item .icon {
+    color: #28a745;
+    /* Green checkmark */
+    visibility: hidden;
+    /* Hidden by default */
+}
+
+.question-nav-item.completed .icon {
+    visibility: visible;
+    /* Visible when answered */
+}
+
+/* Summary List Styles */
+.summary-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 2rem 0;
+}
+
+.summary-list li {
+    background-color: #f8f9fa;
+    padding: 1rem;
+    border-radius: 5px;
+    margin-bottom: 1rem;
+    border-left: 4px solid var(--theme-primary-color, #007bff);
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+.summary-list li strong {
+    display: block;
+    margin-bottom: 0.5rem;
+    color: #333;
+}
+
+.summary-list li:hover {
+    background-color: #e9ecef;
+}
+
+.question-nav-item.skipped {
+    color: #999;
+    text-decoration: line-through;
+    pointer-events: none;
+}
+
+/* Welcome Screen Styles */
+.survey-welcome-view {
+    text-align: center;
+}
+
+.survey-welcome-view h2 {
+    margin-top: 0;
+    font-size: 1.8em;
+}
+
+.survey-welcome-view .btn-large {
+    font-size: 1.2em;
+    padding: 12px 24px;
+    margin-top: 1.5rem;
+}

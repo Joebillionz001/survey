@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Survey Dashboard</title>
+    <link rel="stylesheet" href="css/app.css">
+    <link rel="stylesheet" href="css/components.css">
+    <link rel="stylesheet" href="css/pages.css">
+    <link rel="stylesheet" href="css/responsive.css">
+    <link rel="stylesheet" href="css/dashboard.css">
+    <!-- ... rest of head content ... -->
+</head>
+
+<body class="dark-mode bg-image">
+    <!-- Mobile menu button -->
+    <button class="mobile-menu-btn" id="mobileMenuBtn" aria-label="Toggle mobile menu">
+        <i class="fas fa-bars"></i>
+    </button>
+
+    <!-- Sidebar overlay -->
+    <div class="sidebar-overlay" id="sidebarOverlay"></div>
+
+    <div class="container">
+        <!-- Sidebar -->
+        <aside class="sidebar" id="sidebar">
+            <div class="brand">
+                <span class="logo-mark">SA</span>
+                <span>Survey Africa</span>
+            </div>
+            <a href="profile.html" id="userInfo" class="user-info-link">
+                <img id="userAvatar" src="" alt="User's avatar">
+                <p id="userName">Loading...</p>
+                <p id="userStats">Earnings: $0 | Surveys: 0</p>
+            </a>
+            <nav>
+                <a href="dashboard.html" class="active-link"><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+                <a href="my-surveys.html"><i class="fas fa-list"></i> My Surveys</a>
+                <a href="enhanced-survey-builder.html"><i class="fas fa-plus"></i> Create Survey</a>
+                <a href="analytics-dashboard.html"><i class="fas fa-chart-bar"></i> Analytics</a>
+                <a href="offerwall.html"><i class="fas fa-coins"></i> Earn Money</a>
+                <a href="tasks.html"><i class="fas fa-tasks"></i> All Tasks</a>
+                <a href="billing.html"><i class="fas fa-wallet"></i> Earnings</a>
+                <a href="withdrawal-enhanced.html"><i class="fas fa-money-bill-wave"></i> Withdraw</a>
+                <a href="settings.html"><i class="fas fa-cog"></i> Settings</a>
+                <a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a>
+            </nav>
+        </aside>
+
+        <!-- Main -->
+        <main class="main">
+            <div class="header">
+                <h1>Welcome Back, <span id="welcomeUserName"></span>!</h1>
+                <div class="search-box">
+                    <input type="text" placeholder="Search surveys..." id="searchInput" aria-label="Search surveys">
+                    <i class="fas fa-search"></i>
+                </div>
+                <button class="notifications icon-button" id="notificationsBtn" aria-label="Toggle notifications panel">
+                    <i class="fas fa-bell" data-action="showNotifications"></i>
+                    <span class="notification-badge" id="notification-badge">0</span>
+                </button>
+                <div class="notification-panel" id="notification-panel" role="region" aria-live="polite">
+                    <div class="notification-header">
+                        <h3>Notifications</h3>
+                    </div>
+                    <div class="notification-body" id="notification-list">
+                    </div>
+                </div>
+            </div>
+
+            <div id="dashboard-content" style="display: none;">
+                <!-- This div will wrap all the content that depends on data loading -->
+
+
+                <div class="quick-actions">
+                    <button class="quick-btn" data-action="quickCreate"><i class="fas fa-plus"></i> Quick
+                        Survey</button>
+                    <button class="quick-btn" data-action="viewReports"><i class="fas fa-chart-line"></i>
+                        Reports</button>
+                    <button class="quick-btn" data-action="manageTeam"><i class="fas fa-users"></i> Team</button>
+                </div>
+
+                <!-- Stats -->
+                <div class="stats">
+                    <div class="stat-card">
+                        <div class="stat-icon surveys">
+                            <i class="fas fa-poll"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Surveys Completed</h3>
+                            <p id="surveysCompleted" aria-live="polite">0</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon responses">
+                            <i class="fas fa-dollar-sign"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Total Earnings</h3>
+                            <p id="totalEarnings" aria-live="polite">₦0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon earnings">
+                            <i class="fas fa-hourglass-half"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Pending Rewards</h3>
+                            <p id="pendingRewards" aria-live="polite">₦0.00</p>
+                        </div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-icon users">
+                            <i class="fas fa-trophy"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3>Ranking</h3>
+                            <p id="userRanking" aria-live="polite">New Member</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Charts -->
+                <div class="section">
+                    <h3>Responses Over Time</h3>
+                    <canvas id="lineChart"></canvas>
+                </div>
+                <div class="section">
+                    <h3>Response Breakdown</h3>
+                    <canvas id="pieChart"></canvas>
+                </div>
+
+                <!-- Recent Surveys -->
+                <div class="section">
+                    <h3>Recent Surveys</h3>
+                    <ul class="list clickable-list" id="recentSurveys"></ul>
+                </div>
+
+                <!-- Leaderboard -->
+                <div class="section">
+                    <h3>Top Earners</h3>
+                    <ul class="list" id="leaderboard">
+                        <li>Loading leaderboard...</li>
+                    </ul>
+                </div>
+
+                <!-- Actions -->
+                <div class="section actions">
+                    <button class="create" data-action="createSurvey"><i class="fas fa-plus"></i> Create Survey</button>
+                    <button class="analytics" data-action="viewAnalytics"><i class="fas fa-chart-bar"></i> View
+                        Analytics</button>
+                    <button class="export" data-action="exportData"><i class="fas fa-download"></i> Export Data</button>
+                    <p>🎯 Stay active — the more you participate, the more you earn.</p>
+                </div>
+
+            </div> <!-- End of #dashboard-content wrapper -->
+
+            <!-- Spinner -->
+            <div id="spinner-container" class="spinner-container">
+                <div class="spinner"></div>
+            </div>
+        </main>
+        <!-- ... rest of container content ... -->
+    </div>
+    <footer class="site-footer">
+        <p>&copy; 2025 Survey Africa | Powered by <span class="codex-logo">Code <span class="codex-x">X</span></span> —
+            Innovation for a Smarter Continent</p>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/tracking.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/app.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script type="module" src="js/theme-toggle.js"></script>
+    <script type="module" src="js/dashboard.js"></script>
+</body>
+
+</html>
